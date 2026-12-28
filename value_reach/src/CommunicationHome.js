@@ -1,7 +1,7 @@
 import HomeGuide from './HomeGuide';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronDown, ArrowRight, BadgeCheck, KeyRound, CheckCheck, MapPin, PhoneCall, LockKeyhole, CircleCheck, Mail, ReceiptText, MessageCircle, Signal, Wifi, BatteryFull, ArrowDown, MessagesSquare } from 'lucide-react';
+import { ChevronDown, ArrowLeft, ArrowRight, BadgeCheck, KeyRound, CheckCheck, MapPin, PhoneCall, LockKeyhole, CircleCheck, Mail, ReceiptText, MessageCircle, Signal, Wifi, BatteryFull, ArrowDown, MessagesSquare } from 'lucide-react';
 import ChannelBrandLogo, { channelBrands } from './ChannelBranding';
 import { channelExamples } from './channelExamples';
 import './CommunicationHome.css';
@@ -33,6 +33,39 @@ const channels = {
     description: 'Give customers a clear record of what they bought, how much they paid and when their order will arrive.',
   },
 };
+
+// Shown before a visitor picks a channel, so the page opens with the company.
+const overview = {
+  heading: ['One platform', 'for every', 'conversation.'],
+  description: 'ValueReach helps businesses message and call their customers on WhatsApp, SMS, RCS, email and voice. Send updates, answer questions and pass each reply to the right team.',
+  rows: [
+    ['whatsapp', 'Your order is on its way'],
+    ['sms', 'Your login code is ready'],
+    ['rcs', 'See your delivery route'],
+    ['voice', 'Appointment confirmed'],
+    ['email', 'Your payment receipt'],
+  ],
+};
+
+function OverviewPhone() {
+  return (
+    <>
+      <div className="reach-sender">
+        <img src="/logo-transparent.png" alt="ValueReach"/>
+        <small>Sample messages</small>
+      </div>
+      <ul className="reach-overview">
+        {overview.rows.map(([key, text]) => (
+          <li key={key}><Link to={channels[key].path}>
+            <ChannelBrandLogo brandKey={key} size={28}/>
+            <span><strong>{channelBrands[key].label}</strong>{text}</span>
+            <ArrowRight size={15} aria-hidden="true"/>
+          </Link></li>
+        ))}
+      </ul>
+    </>
+  );
+}
 
 function ChannelScene({ channel }) {
   if (channel === 'sms') return (
@@ -155,10 +188,13 @@ function CustomerExamples({ channel }) {
 }
 
 function CommunicationHome() {
-  const [channel, setChannel] = useState('whatsapp');
+  const [picked, setPicked] = useState(null);
+  const channel = picked || 'whatsapp';
   const [tracking, setTracking] = useState(false);
   const [replay, setReplay] = useState(0);
-  const { path, icon: ChannelIcon, status, heading, description } = channels[channel];
+  const { path, icon: ChannelIcon, status } = channels[channel];
+  const { heading, description } = picked ? channels[picked] : overview;
+  const choose = key => { setPicked(key); setTracking(false); setReplay(n => n + 1); };
   const label = channelBrands[channel].label;
   const delivery = deliveryMessages[channel];
   return (
@@ -166,9 +202,9 @@ function CommunicationHome() {
       <section className="reach-intro">
         <div className="reach-wrap reach-split">
           <div>
-            <div className="reach-label"><MessagesSquare size={17}/> Business messaging and calls</div>
+            <div className="reach-label"><MessagesSquare size={17}/> {picked ? 'Business messaging and calls' : 'Welcome to ValueReach'}</div>
             <div aria-live="polite" aria-atomic="true">
-              <div className="reach-headline" key={channel}>
+              <div className="reach-headline" key={picked || 'overview'}>
                 <h1>{heading[0]} <br />{heading[1]} <br /><span>{heading[2]}</span></h1>
                 <p>{description}</p>
               </div>
@@ -178,9 +214,10 @@ function CommunicationHome() {
               <a className="vr-btn-secondary" href="#examples">See examples <ArrowDown size={16}/></a>
             </div>
           </div>
-          <div className="reach-stage" data-channel={channel}>
+          <div className="reach-stage" data-channel={picked || 'overview'}>
             <div className="reach-phone">
               <div className="reach-bar" aria-hidden="true">10:24 <Signal size={14}/><Wifi size={14}/><BatteryFull size={18}/></div>
+              {!picked ? <OverviewPhone/> : <>
               <div className="reach-sender">
                 <ChannelBrandLogo brandKey={channel} size={31}/>
                 <div>Urban Store <BadgeCheck size={16} fill="#2463eb" color="white"/><small>{label} example</small></div>
@@ -198,16 +235,21 @@ function CommunicationHome() {
                 </div>
               </div>
               <Link className="reach-more" to={path}>Explore {label} <ArrowRight size={15}/></Link>
+              </>}
             </div>
+            {picked && <>
             <div key={`icon-${replay}`} className="reach-package" aria-hidden="true"><ChannelIcon size={30}/></div>
             <div key={replay} className="reach-status" aria-hidden="true"><CheckCheck size={20}/> {status}</div>
+            </>}
           </div>
         </div>
         <div className="reach-wrap">
           <div className="reach-switch" role="group" aria-label="Preview a communication channel">
-            <strong>Try a channel <ArrowRight size={16}/></strong>
+            {picked
+              ? <button className="reach-back" onClick={() => choose(null)}><ArrowLeft size={16}/>Overview</button>
+              : <strong>Try a channel <ArrowRight size={16}/></strong>}
             {Object.keys(channels).map(key => (
-              <button key={key} aria-pressed={channel === key} onClick={() => { setChannel(key); setTracking(false); setReplay(n => n + 1); }}>
+              <button key={key} aria-pressed={picked === key} onClick={() => choose(key)}>
                 <ChannelBrandLogo brandKey={key} size={27}/>{channelBrands[key].label}
               </button>
             ))}
@@ -219,8 +261,8 @@ function CommunicationHome() {
       <HomeGuide channel={channel}/>
       <section className="reach-wrap reach-end">
         <div>
-          <h2>Need help with {label}?</h2>
-          <p>{channelExamples[channel].contact}</p>
+          <h2>{picked ? `Need help with ${label}?` : 'Not sure where to start?'}</h2>
+          <p>{picked ? channelExamples[channel].contact : 'Tell us how you talk to customers today. We’ll help you choose the right channels.'}</p>
         </div>
         <div className="reach-actions">
           <Link className="vr-btn-primary" to="/contact">Talk to an expert <ArrowRight size={17}/></Link>

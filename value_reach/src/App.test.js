@@ -2,12 +2,13 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import CommunicationHome from './CommunicationHome';
 
-test('homepage leads with customer examples and lets visitors explore messaging options', () => {
+test('homepage introduces ValueReach first and lets visitors explore messaging options', () => {
   render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
     <CommunicationHome />
   </MemoryRouter>);
 
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/updates on WhatsApp/i);
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('One platform for every conversation.');
+  expect(screen.getByText(/ValueReach helps businesses/)).toBeVisible();
   expect(screen.queryByText(/\bAPIs?\b/i)).not.toBeInTheDocument();
   const examples = screen.getByRole('link', { name: 'See examples' });
   expect(examples).toHaveAttribute('href', '#examples');
@@ -36,6 +37,8 @@ test('homepage leads with customer examples and lets visitors explore messaging 
   }
 
   expect(screen.getByRole('link', { name: 'Explore SMS' })).toHaveAttribute('href', '/sms-api');
+  fireEvent.click(screen.getByRole('button', { name: 'Overview' }));
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('One platform for every conversation.');
 });
 
 test('each channel has three matching examples and resets to its first example', () => {

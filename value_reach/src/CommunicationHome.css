@@ -261,3 +261,21 @@
   .reach-checks span:nth-child(2) { animation-delay:.55s; }
   .reach-checks span:last-child { animation-delay:.75s; }
 }
+
+/* Company overview shown before a channel is picked. */
+.reach-stage[data-channel="overview"] .reach-sender { justify-content:space-between; padding:12px 16px; }
+.reach-stage[data-channel="overview"] .reach-sender img { height:26px; width:auto; }
+.reach-overview { list-style:none; margin:0; padding:12px; display:grid; gap:8px; }
+.reach-overview a { display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:14px; background:white; color:#475976; box-shadow:0 2px 6px #16397912; }
+.reach-overview a:hover { background:#eaf2ff; }
+.reach-overview span:not([class]) { flex:1; min-width:0; font-size:13px; line-height:1.4; }
+.reach-overview strong { display:block; font-size:14px; color:#112344; }
+.reach-overview a > svg:last-child { flex:none; color:#1f55c3; }
+@media(max-width:1100px) { .reach-switch .reach-back { grid-column:1/-1; flex-direction:row; justify-self:start; padding:8px 12px; font-size:14px; } }
+@media(prefers-reduced-motion:no-preference) {
+  .reach-overview li { animation:reach-arrive .35s ease-out backwards; }
+  .reach-overview li:nth-child(2) { animation-delay:.1s; }
+  .reach-overview li:nth-child(3) { animation-delay:.2s; }
+  .reach-overview li:nth-child(4) { animation-delay:.3s; }
+  .reach-overview li:nth-child(5) { animation-delay:.4s; }
+}
