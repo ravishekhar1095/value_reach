@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "installCommand": "cd value_reach && npm ci",
   "buildCommand": "cd value_reach && npm run build",
   "outputDirectory": "value_reach/build",
   "routes": [
