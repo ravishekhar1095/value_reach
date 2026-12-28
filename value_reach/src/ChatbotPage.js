@@ -1,162 +1,38 @@
 import React, { useState } from 'react';
+import { Bot, UserRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import PageHeroVisual from './PageHeroVisual';
+import { Actions, Brand } from './ChannelExperiences';
 
-const starterMessages = [
-  {
-    role: 'bot',
-    text: 'Hi, I’m your Value Reach smart workflow chatbot. I can help with products, routing, pricing, or getting a sales callback.',
-  },
+const tickets = [
+  ['Where is my order?', 'Order #8421 is out for delivery. Expect it by 4 PM. Would you like the tracking link?', 'Answered in chat', 'The buyer can follow the parcel without waiting for a support agent.'],
+  ['Can I visit the property?', 'Would you prefer a morning or afternoon visit? I can share your choice with our site team.', 'Site sales team', 'A sales adviser checks the available slots and confirms a visit with the buyer.'],
+  ['I already paid', 'Thanks for letting us know. I’ll pass this to the accounts team for review.', 'Accounts team', 'A team member checks the payment in the ledger before confirming the balance.'],
 ];
 
-const quickPrompts = [
-  'What does this chatbot do?',
-  'How do I connect it to WhatsApp?',
-  'Can I hand off to a human?',
-  'Show me pricing options',
-];
-
-function getBotReply(message) {
-  const normalized = message.toLowerCase();
-
-  if (normalized.includes('whatsapp')) {
-    return 'Yes. The chatbot can be wired into WhatsApp flows for support, lead capture, and automated follow-ups.';
-  }
-
-  if (normalized.includes('human') || normalized.includes('handoff')) {
-    return 'Absolutely. You can route complex conversations to a human agent with full context preserved.';
-  }
-
-  if (normalized.includes('pricing')) {
-    return 'Pricing depends on conversation volume and channels. I can point you to the sales team for a tailored quote.';
-  }
-
-  if (normalized.includes('connect') || normalized.includes('integration')) {
-    return 'Integration is designed to be simple: connect your API, define intents, and launch with conversation routing.';
-  }
-
-  if (normalized.includes('what')) {
-    return 'It’s a customer-facing smart workflow chatbot for support, lead qualification, and guided product discovery.';
-  }
-
-  return 'I can help with setup, use cases, integrations, and support handoff. Try asking about WhatsApp, pricing, or human escalation.';
-}
-
-function ChatbotPage() {
-  const [messages, setMessages] = useState(starterMessages);
-  const [draft, setDraft] = useState('');
-
-  const suggestedPrompts = quickPrompts;
-
-  const sendMessage = text => {
-    const trimmed = text.trim();
-    if (!trimmed) {
-      return;
-    }
-
-    setMessages(prev => [
-      ...prev,
-      { role: 'user', text: trimmed },
-      { role: 'bot', text: getBotReply(trimmed) },
-    ]);
-    setDraft('');
-  };
-
+export default function ChatbotPage() {
+  const [ticket,setTicket] = useState(tickets[0]);
   return (
-    <div className="page-content chatbot-page">
-      <section className="page-hero page-hero-split">
-        <div className="page-hero-copy">
-          <p className="eyebrow">Smart Workflow Chatbot</p>
-          <h1>Launch a workflow chatbot that feels helpful from the first reply.</h1>
-          <p>
-            Replace static support pages with a smart workflow chatbot that answers questions,
-            qualifies leads, and hands off to humans when a conversation needs a personal touch.
-          </p>
-          <div className="page-hero-actions">
-            <Link to="/contact" className="btn-primary">
-              Book a demo
-            </Link>
-            <Link to="/developers" className="btn-secondary">
-              View integration guide
-            </Link>
+    <div className="cx bot-page">
+      <div className="cx-width">
+        <Brand name="chatbot">Customer support chatbot</Brand>
+        <h1>Answer the routine.<br/><em>Pass on the rest.</em></h1>
+        <p>Choose a customer question to see how a bot can answer directly or involve a person.</p>
+        <div className="bot-board">
+          <div role="group" aria-label="Sample customer questions">
+            <small>01 · Customer question</small>
+            {tickets.map(item => <button key={item[0]} aria-pressed={item===ticket} onClick={()=>setTicket(item)}>{item[0]}</button>)}
           </div>
+          <section key={ticket[0]} aria-live="polite"><Bot/><h3>02 · Sample reply</h3><p>{ticket[1]}</p></section>
+          <section key={ticket[2]} aria-live="polite"><UserRound/><h3>03 · {ticket[2]}</h3><p>{ticket[3]}</p></section>
         </div>
-
-        <PageHeroVisual
-          image="/assets/platform-hero.svg"
-          alt="Smart workflow chatbot orchestration illustration"
-          accent="#7c3aed"
-          badge="Always on"
-          statA={{ value: '24/7', label: 'Coverage' }}
-          statB={{ value: 'Instant', label: 'Replies' }}
-        />
-      </section>
-
-      <section className="chatbot-layout">
-        <div className="chatbot-shell">
-          <div className="chatbot-header">
-            <div>
-              <span className="chatbot-status-dot" />
-              Live demo
-            </div>
-            <span className="chatbot-type">Sales + support workflow bot</span>
-          </div>
-
-          <div className="chatbot-thread" aria-live="polite">
-            {messages.map((message, index) => (
-              <div key={`${message.role}-${index}`} className={`chatbot-message ${message.role}`}>
-                <span className="chatbot-avatar">{message.role === 'bot' ? 'SW' : 'You'}</span>
-                <div className="chatbot-bubble">
-                  <p>{message.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="chatbot-quick-prompts" aria-label="Suggested prompts">
-            {suggestedPrompts.map(prompt => (
-              <button key={prompt} type="button" className="chatbot-chip" onClick={() => sendMessage(prompt)}>
-                {prompt}
-              </button>
-            ))}
-          </div>
-
-          <form
-            className="chatbot-composer"
-            onSubmit={event => {
-              event.preventDefault();
-              sendMessage(draft);
-            }}
-          >
-            <input
-              type="text"
-              value={draft}
-              onChange={event => setDraft(event.target.value)}
-              placeholder="Ask something about the workflow chatbot..."
-              aria-label="Chat message"
-            />
-            <button type="submit" className="btn-primary">
-              Send
-            </button>
-          </form>
-        </div>
-
-        <div className="chatbot-sidecard">
-          <p className="eyebrow">Why teams use it</p>
-          <h2>Built for support, sales, and workflow handoff.</h2>
-          <ul className="list">
-            <li>Answers common questions without waiting in a queue</li>
-            <li>Qualifies leads before they reach your team</li>
-            <li>Escalates to a human with full context preserved</li>
-            <li>Fits into WhatsApp, web chat, and smart workflow journeys</li>
-          </ul>
-          <Link to="/platform" className="btn-secondary small">
-            Explore the platform
-          </Link>
+      </div>
+      <section className="cx-width cx-next">
+        <div><h2>Start with your most common questions</h2><Actions/></div>
+        <div>
+          <details open><summary>What should the bot answer?</summary><p>Start with opening hours, booking options and order tracking. Use answers your team has reviewed.</p></details>
+          <details><summary>When should a person take over?</summary><p>Offer a handoff when the customer asks, when a payment needs investigation or when the answer is unclear. <Link to="/whatsapp-business-api">Try a WhatsApp conversation</Link></p></details>
         </div>
       </section>
     </div>
   );
 }
-
-export default ChatbotPage;

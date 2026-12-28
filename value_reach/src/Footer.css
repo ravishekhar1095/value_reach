@@ -1,0 +1,27 @@
+.reach-footer { background:#091731; color:#c4d1e6; font:14px/1.6 var(--font-body); }
+.reach-footer-inner { width:min(90%,1680px); margin:auto; }
+.reach-directory { display:grid; grid-template-columns:1.8fr repeat(4,1fr); gap:4%; padding:60px 0 46px; }
+.reach-directory h3 { font:700 16px var(--font-body); color:white; margin:0 0 18px; }
+.reach-footer a { color:inherit; display:flex; gap:9px; align-items:center; width:fit-content; text-decoration:none; }
+.reach-footer a:hover { color:white; text-decoration:underline; text-underline-offset:4px; }
+.reach-directory nav a { min-height:36px; }
+.reach-brand img { height:31px; filter:brightness(0) invert(1); }
+.reach-brand p { margin:18px 0; color:#b0bfda; max-width:265px; }
+.reach-brand .vr-contact-details { color:white; gap:10px; }
+.reach-brand svg,.reach-brand .reach-contact-link { color:#94bfff; }
+.reach-brand .reach-contact-link { margin-top:22px; font-weight:700; }
+.reach-copyright,.reach-copyright nav { display:flex; align-items:center; flex-wrap:wrap; gap:18px; }
+.reach-copyright { padding:22px 0 30px; border-top:1px solid #293951; justify-content:space-between; font-size:13px; color:#adbfdb; }
+.reach-copyright button { display:flex; align-items:center; gap:8px; background:transparent; border:1px solid #455672; padding:8px 14px; color:white; font:inherit; border-radius:20px; cursor:pointer; }
+.reach-copyright button:hover { background:#203862; }
+@media(max-width:960px) {
+  .reach-directory { grid-template-columns:repeat(4,1fr); gap:32px 12px; padding:42px 0; }
+  .reach-brand { grid-column:1/-1; padding-bottom:26px; border-bottom:1px solid #293951; }
+  .reach-brand .vr-contact-details { flex-direction:row; flex-wrap:wrap; gap:14px 28px; }
+}
+@media(max-width:650px) {
+  .reach-directory { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .reach-directory h3 { margin-bottom:10px; }
+  .reach-directory nav a { min-height:40px; }
+  .reach-copyright nav { gap:10px 15px; }
+}

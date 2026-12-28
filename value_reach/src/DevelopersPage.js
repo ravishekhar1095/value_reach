@@ -1,125 +1,198 @@
-import React from 'react';
-import PageHeroVisual from './PageHeroVisual';
+import React, { useState } from 'react';
+import { Check, Copy, Terminal } from 'lucide-react';
+import ContactModal from './ContactModal';
 
-const sdkStacks = [
-  { name: 'Node & TS', description: 'Typed client, retries, webhook signature helpers.', tag: 'npm i @valuereach/sdk' },
-  { name: 'Python', description: 'Async + sync clients, Celery tasks, pagination helpers.', tag: 'pip install valuereach' },
-  { name: 'Java & Kotlin', description: 'Micronaut/Spring starters with circuit breakers.', tag: 'Maven Central' },
-  { name: 'Go & Rust', description: 'Context-aware clients with HMAC signing.', tag: 'go get valuereach' },
-];
+const sdkExamples = {
+  node: {
+    label: 'Node.js',
+    file: 'send.mjs',
+    code: `import { ValueReach } from '@valuereach/sdk';
 
-const developerStats = [
-  { value: '8 mins', label: 'avg. time to first send' },
-  { value: '130+', label: 'open-source recipes' },
-  { value: '24/7', label: 'community + L2 support' },
-];
+const vr = new ValueReach(process.env.VR_API_KEY);
 
-const developerTracks = [
-  { title: 'Build', bullets: ['SDKs + OpenAPI 3.0', 'CLI & Terraform modules', 'Local sandbox + mock server'] },
-  { title: 'Operate', bullets: ['Realtime logs + tracing', 'Config-as-code with approvals', 'Usage + spend webhooks'] },
-  { title: 'Extend', bullets: ['Channel plugins', 'Custom routing adapters', 'Marketplace connectors'] },
-];
+const result = await vr.messages.send({
+  to: '+919876543210',
+  channels: ['whatsapp', 'rcs', 'sms'],
+  template: 'auth_otp_v2',
+  variables: { code: '482931', ttl: '2 mins' },
+  idempotencyKey: 'otp_user_9921',
+});
 
-const resourceLinks = [
-  { title: 'API Reference', description: 'Searchable docs with live snippets and schema diffs.', action: 'Open Docs' },
-  { title: 'Status & Changelog', description: 'Subscribe to releases, deprecations, and incidents.', action: 'View Status' },
-  { title: 'Blueprints', description: 'Terraform modules and diagrams for common launches.', action: 'Download Kit' },
-];
+console.log(result.messageId, result.selectedChannel);`,
+  },
+  python: {
+    label: 'Python',
+    file: 'send.py',
+    code: `import os
+from valuereach import ValueReach
+
+vr = ValueReach(api_key=os.environ["VR_API_KEY"])
+
+result = vr.messages.send(
+    to="+919876543210",
+    channels=["whatsapp", "rcs", "sms"],
+    template="auth_otp_v2",
+    variables={"code": "482931", "ttl": "2 mins"},
+)
+
+print(result.message_id, result.status)`,
+  },
+  curl: {
+    label: 'cURL',
+    file: 'request.sh',
+    code: `curl -X POST https://api.valuereach.io/v2/messages \\
+  -H "Authorization: Bearer $VR_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "to": "+919876543210",
+    "channels": ["whatsapp", "sms"],
+    "template": "auth_otp_v2",
+    "variables": { "code": "482931" }
+  }'`,
+  },
+};
 
 function DevelopersPage() {
+  const [lang, setLang] = useState('node');
+  const [copied, setCopied] = useState(false);
+  const [showContact, setShowContact] = useState(false);
+
+  const current = sdkExamples[lang];
+
+  const handleCopy = async () => {
+    try {
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(current.code);
+        setCopied('Copied');
+      } else {
+        setCopied('Select code to copy');
+      }
+    } catch {
+      setCopied('Select code to copy');
+    }
+    setTimeout(() => setCopied(false), 1800);
+  };
+
   return (
-    <div className="page-content developers-page">
-      <section className="page-hero page-hero-split">
-        <div className="page-hero-copy">
-          <p className="eyebrow">Built for builders</p>
-          <h1>Ship omnichannel journeys with fewer lines of code.</h1>
-          <p>Modern SDKs, typed contracts, and tooling that plugs into your CI/CD. Start in the sandbox, promote to production with approvals, and trace every message down to the carrier hop.</p>
-          <div className="page-hero-actions">
-            <button className="btn-primary">Open API reference</button>
-            <button className="btn-secondary">Download SDKs</button>
+    <div className="vr-subpage developer">
+      <section className="vr-subhero">
+        <div className="vr-container vr-subhero-grid">
+          <div>
+            <p className="vr-eyebrow">Developer Hub</p>
+            <h1>Send a message from your app.</h1>
+            <p className="vr-lead">
+              Compare Node.js, Python and cURL examples. Replace the sample recipient and template before
+              testing with your account.
+            </p>
+            <div className="vr-subhero-actions">
+              <button className="vr-btn-primary" onClick={() => setShowContact(true)}>
+                <Terminal size={16} />
+                <span>Request Sandbox Key</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="vr-code-box">
+            <div className="vr-code-box-head">
+              <div style={{ display: 'flex', gap: 8 }}>
+                {Object.entries(sdkExamples).map(([key, item]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    aria-pressed={lang === key}
+                    onClick={() => {
+                      setLang(key);
+                      setCopied(false);
+                    }}
+                    className={`vr-tab-btn ${lang === key ? 'active' : ''}`}
+                    style={{ padding: '4px 10px', fontSize: 12 }}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+              <button type="button" className="vr-copy-btn" onClick={handleCopy}>
+                {copied === 'Copied' ? <Check size={12} /> : <Copy size={12} />}
+                <span>{copied || 'Copy'}</span>
+              </button>
+            </div>
+            <pre>
+              <code>{current.code}</code>
+            </pre>
           </div>
         </div>
-        <PageHeroVisual
-          image="/assets/features.png"
-          alt="Developer tools illustration"
-          badge="SDK ready"
-          statA={{ value: '8 mins', label: 'to first send' }}
-          statB={{ value: '130+', label: 'recipes' }}
-        />
       </section>
 
-      <section className="stat-grid">
-        {developerStats.map((stat) => (
-          <div key={stat.label} className="stat-card">
-            <strong>{stat.value}</strong>
-            <span>{stat.label}</span>
+      <section className="vr-section">
+        <div className="vr-container vr-grid-3">
+          <div className="vr-card">
+            <span className="vr-badge" style={{ marginBottom: 12 }}>
+              Idempotency
+            </span>
+            <h3>Safe Retries</h3>
+            <p>
+              Pass an `idempotencyKey` on any POST request to guarantee zero duplicate OTPs during network
+              retries.
+            </p>
           </div>
-        ))}
+          <div className="vr-card">
+            <span className="vr-badge" style={{ marginBottom: 12 }}>
+              Webhooks
+            </span>
+            <h3>HMAC-SHA256 Signatures</h3>
+            <p>
+              Every delivery receipt and inbound reply is signed with rotating secrets and includes automatic
+              exponential retry.
+            </p>
+          </div>
+          <div className="vr-card">
+            <span className="vr-badge" style={{ marginBottom: 12 }}>
+              Compliance
+            </span>
+            <h3>DLT &amp; Template Linter</h3>
+            <p>
+              Validate Indian DLT entity/template IDs and Meta WhatsApp variables before traffic ever hits a
+              carrier.
+            </p>
+          </div>
+        </div>
       </section>
 
-      <section className="developer-workbench">
-        <div className="sdk-panel">
-          <h2>Code with confidence</h2>
-          <p>Use our OpenAPI 3.0 spec to generate strongly typed clients or start from the officially maintained SDKs.</p>
-          <div className="sdk-grid">
-            {sdkStacks.map((sdk) => (
-              <div key={sdk.name} className="sdk-card">
-                <div className="sdk-heading">
-                  <h3>{sdk.name}</h3>
-                  <span>{sdk.tag}</span>
-                </div>
-                <p>{sdk.description}</p>
+      <section className="vr-section vr-section-white">
+        <div className="vr-container">
+          <p className="vr-eyebrow">API Endpoints</p>
+          <h2 style={{ fontSize: 'clamp(24px, 3vw, 34px)', margin: '0 0 22px' }}>Core v2 REST Reference</h2>
+          <div className="vr-table-wrap">
+            <div className="vr-table-row head">
+              <span>Endpoint</span>
+              <span>Method</span>
+              <span>P95 Latency</span>
+              <span>Purpose</span>
+            </div>
+            {[
+              ['/v2/messages', 'POST', '34ms', 'Send single or multi-channel fallback message'],
+              ['/v2/messages/batch', 'POST', '48ms', 'High-throughput bulk dispatch (up to 10k/call)'],
+              ['/v2/templates/validate', 'POST', '19ms', 'Pre-flight DLT & WhatsApp template check'],
+              ['/v2/webhooks/replay', 'POST', '28ms', 'Replay failed DLR events by time window'],
+            ].map(([ep, method, lat, purpose]) => (
+              <div className="vr-table-row" key={ep}>
+                <code style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{ep}</code>
+                <span>
+                  <span className="vr-badge">{method}</span>
+                </span>
+                <span
+                  style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent-emerald)', fontWeight: 600 }}
+                >
+                  {lat}
+                </span>
+                <span style={{ color: 'var(--text-secondary)' }}>{purpose}</span>
               </div>
             ))}
           </div>
         </div>
-        <div className="code-card">
-          <div className="code-toolbar">
-            <span className="code-lang">TypeScript</span>
-            <span className="pill">journey.ts</span>
-          </div>
-          <pre className="code-snippet">
-            <code>{`import { Client } from '@valuereach/sdk';
-
-const client = new Client({ apiKey: process.env.VR_KEY });
-
-await client.messages.send({
-  to: ['+14155551234'],
-  channel: ['sms', 'whatsapp'],
-  template: 'otp_login',
-  data: { code: '483921', ttl: '2 minutes' },
-  preferences: { failoverWindowSeconds: 60 }
-});
-
-client.webhooks.on('delivery.received', event => {
-  console.log(\`DLR status: \${event.status}\`);
-});`}</code>
-          </pre>
-        </div>
       </section>
 
-      <section className="developer-tracks">
-        {developerTracks.map((track) => (
-          <article key={track.title} className="track-card">
-            <h3>{track.title}</h3>
-            <ul>
-              {track.bullets.map((bullet) => (
-                <li key={bullet}>{bullet}</li>
-              ))}
-            </ul>
-          </article>
-        ))}
-      </section>
-
-      <section className="resource-grid">
-        {resourceLinks.map((resource) => (
-          <div key={resource.title} className="resource-card">
-            <h3>{resource.title}</h3>
-            <p>{resource.description}</p>
-            <button className="btn-secondary small">{resource.action}</button>
-          </div>
-        ))}
-      </section>
+      {showContact && <ContactModal onClose={() => setShowContact(false)} />}
     </div>
   );
 }

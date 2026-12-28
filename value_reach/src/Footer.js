@@ -1,83 +1,64 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import ContactDetails from './ContactDetails';
+import ChannelBrandLogo, { channelBrands } from './ChannelBranding';
+import './Footer.css';
 
-const LOGO_IMAGE = '/logo-transparent.png';
+const groups = {
+  Channels: [
+    ['whatsapp', '/whatsapp-business-api'], ['sms', '/sms-api'], ['rcs', '/rcs-messaging'],
+    ['voice', '/voice-api'], ['email', '/email-api'],
+  ],
+  Solutions: [
+    ['All channels', '/channels'], ['Industries', '/industries'], ['Automation', '/automation'],
+    ['Chatbots', '/sigmo'], ['Delivery reports', '/observability'],
+  ],
+  Resources: [
+    ['Platform', '/platform'], ['Pricing', '/pricing'], ['Developers', '/developers'],
+    ['FAQs', '/faq'], ['Blog', '/blog'],
+  ],
+  Company: [
+    ['About us', '/about-us'], ['Contact', '/contact'], ['What’s new', '/whats-new'],
+    ['Compliance', '/legal/compliance'], ['Legal centre', '/legal'],
+  ],
+};
 
-const footerMenus = [
-  {
-    title: 'Product',
-    links: [
-      { label: 'Platform', to: '/platform' },
-      { label: 'Channels', to: '/channels' },
-      { label: 'Automation', to: '/automation' },
-      { label: 'Observability', to: '/observability' },
-    ],
-  },
-  {
-    title: 'Solutions',
-    links: [
-      { label: 'Industries', to: '/industries' },
-      { label: 'Developers', to: '/developers' },
-      { label: 'Pricing', to: '/pricing' },
-      { label: 'Contact', to: '/contact' },
-    ],
-  },
-  {
-    title: 'Company',
-    links: [
-      { label: 'Status', to: '/observability' },
-      { label: 'Security', to: '/platform' },
-      { label: 'Legal', to: '/legal' },
-      { label: 'Careers', to: '/contact' },
-    ],
-  },
-  {
-    title: 'Policies',
-    links: [
-      { label: 'Privacy Policy', to: '/legal/privacy-policy' },
-      { label: 'Cookie Policy', to: '/legal/cookie-policy' },
-      { label: 'Terms of Service', to: '/legal/terms' },
-      { label: 'Acceptable Use', to: '/legal/acceptable-use' },
-    ],
-  },
-];
-
-function Footer() {
+export default function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="footer-top">
-        <div className="footer-brand">
-          <img src={LOGO_IMAGE} alt="Value Reach" className="logo-image" />
-          <p className="footer-tagline">Tier-1 CPaaS Infrastructure for Global Bulk Messaging.</p>
-          <p className="footer-description">
-            Direct carrier routes for Bulk SMS, WhatsApp Business, Voice, and RCS. Move millions of messages with unmatched reliability.
-          </p>
-        </div>
-        <div className="footer-content">
-          {footerMenus.map(menu => (
-            <div className="footer-links-col" key={menu.title}>
-              <h4>{menu.title}</h4>
-              {menu.links.map(link => (
-                <Link key={link.label} to={link.to}>
-                  {link.label}
+    <footer className="reach-footer">
+      <div className="reach-footer-inner">
+        <div className="reach-directory">
+          <div className="reach-brand">
+            <Link to="/" aria-label="ValueReach home"><img src="/logo-transparent.png" alt="ValueReach"/></Link>
+            <p>Talk to us about messaging and calls for your business.</p>
+            <ContactDetails/>
+            <Link className="reach-contact-link" to="/contact">Contact our team <ArrowUpRight size={17}/></Link>
+          </div>
+          {Object.entries(groups).map(([heading, links]) => (
+            <nav key={heading} aria-label={heading}>
+              <h3>{heading}</h3>
+              {links.map(([name, to]) => (
+                <Link key={to} to={to}>
+                  {heading === 'Channels' ? <><ChannelBrandLogo brandKey={name} size={19}/>{channelBrands[name].label}</> : name}
                 </Link>
               ))}
-            </div>
+            </nav>
           ))}
         </div>
-      </div>
-
-      <div className="footer-bottom">
-        <p>Copyright © {new Date().getFullYear()} Valuereach Digital Solutions Private Limited. All Rights Reserved.</p>
-        <div className="footer-legal-links">
-          <Link to="/legal">Legal</Link>
-          <Link to="/legal/privacy-policy">Privacy</Link>
-          <Link to="/legal/cookie-policy">Cookies</Link>
-          <Link to="/legal/terms">Terms</Link>
+        <div className="reach-copyright">
+          <span>© {new Date().getFullYear()} Valuereach Digital Solutions Private Limited</span>
+          <nav aria-label="Policies">
+            <Link to="/legal/privacy-policy">Privacy</Link>
+            <Link to="/legal/terms">Terms</Link>
+            <Link to="/legal/cookie-policy">Cookies</Link>
+            <Link to="/legal/acceptable-use">Acceptable use</Link>
+          </nav>
+          <button type="button" onClick={() => window.scrollTo({top:0, behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'})}>
+            Back to top <ArrowUp size={16}/>
+          </button>
         </div>
       </div>
     </footer>
   );
 }
-
-export default Footer;

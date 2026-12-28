@@ -1,92 +1,83 @@
-import React from 'react';
-import PageHeroVisual from './PageHeroVisual';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ChartColumn, ArrowRight } from 'lucide-react';
+import { Brand } from './ChannelExperiences';
 
-const observabilityLayers = [
-  { title: 'Signals', description: 'Ingest delivery receipts, carrier replies, errors, and spend in seconds.', tag: 'Ingest' },
-  { title: 'Detection', description: 'Machine-learning models classify anomalies and route alerts with context.', tag: 'Detect' },
-  { title: 'Action', description: 'Trigger playbooks, reroute traffic, or notify stakeholders automatically.', tag: 'Act' },
+const events = [
+  [
+    '10:42',
+    'whatsapp',
+    'Visit confirmation',
+    'Delivered',
+    'Delivery confirmed. Wait for the buyer to reply.',
+  ],
+  [
+    '10:40',
+    'email',
+    'Payment receipt',
+    'Failed',
+    'Mailbox not found. Check the address before sending again.',
+  ],
+  ['10:34', 'sms', 'Order dispatched', 'Pending', 'Waiting for a network update. Avoid a duplicate text.'],
+  [
+    '10:31',
+    'rcs',
+    'Property brochure',
+    'Failed',
+    'RCS was unavailable. Check whether a text alternative is appropriate.',
+  ],
+  ['10:28', 'sms', 'Login code', 'Delivered', 'Delivery confirmed. Check sign-in separately.'],
+  [
+    '10:25',
+    'voice',
+    'Appointment reminder',
+    'Connected',
+    'Call connected. Check keypad input for confirmation.',
+  ],
 ];
 
-const observabilityStreams = [
-  { name: 'Latency Watch', detail: 'P95 and P99 views per operator with regional comparisons.' },
-  { name: 'Delivery Lens', detail: 'DLR and conversion overlays down to sender ID and template.' },
-  { name: 'Spend Radar', detail: 'Cost per channel with variance alerts and budget caps.' },
-];
-
-const observabilityStats = [
-  { value: '120+', label: 'Signals monitored' },
-  { value: '−55%', label: 'MTTR reduction' },
-  { value: '−40%', label: 'Alert noise drop' },
-];
-
-function ObservabilityPage() {
+export default function ObservabilityPage() {
+  const [filter, setFilter] = useState('All');
+  const rows = events.filter((row) => filter === 'All' || row[3] === filter);
   return (
-    <div className="page-content observability-page">
-      <section className="page-hero page-hero-split">
-        <div className="page-hero-copy">
-          <p className="eyebrow">Observability</p>
-          <h1>Every message traced, alertable, and export-ready.</h1>
-          <p>See message health like a NOC: delivery rates by operator, error taxonomies, fraud signals, and SLA dashboards that mirror your runbooks.</p>
+    <div className="suite reports">
+      <div className="suite-wrap suite-section">
+        <div className="suite-label">
+          <ChartColumn />
+          Delivery reports · Sample data
         </div>
-        <PageHeroVisual
-          image="/assets/hero.png"
-          alt="Observability dashboard illustration"
-          badge="Live signals"
-          statA={{ value: '120+', label: 'signals' }}
-          statB={{ value: '−55%', label: 'MTTR' }}
-        />
-      </section>
-
-      <section className="observability-grid">
-        {observabilityLayers.map((layer) => (
-          <article key={layer.title} className="observability-card">
-            <span className="pill">{layer.tag}</span>
-            <h3>{layer.title}</h3>
-            <p>{layer.description}</p>
-          </article>
-        ))}
-      </section>
-
-      <section className="observability-stack">
-        <div className="stack-visual">
-          <div className="stack-ring outer" />
-          <div className="stack-ring middle" />
-          <div className="stack-ring inner">
-            <span>Live Feed</span>
-            <strong>2.1M</strong>
-            <span>events / min</span>
-          </div>
+        <h1>
+          See what reached <em>your customers.</em>
+        </h1>
+        <p>Filter these example events by status. Open an event to see how your team can respond.</p>
+        <div className="report-filters">
+          {['All', 'Delivered', 'Pending', 'Failed', 'Connected'].map((status) => (
+            <button key={status} aria-pressed={status === filter} onClick={() => setFilter(status)}>
+              {status}
+              <b>{status === 'All' ? events.length : events.filter((e) => e[3] === status).length}</b>
+            </button>
+          ))}
         </div>
-        <div className="stack-details">
-          <h2>Monitor once, broadcast everywhere</h2>
-          <p>Latency, delivery, cost, fraud, and customer impact flow into dashboards, alerts, webhooks, and your warehouse.</p>
-          <ul className="list">
-            <li>PagerDuty, Slack, Teams, and webhook destinations</li>
-            <li>Snowflake, BigQuery, and Redshift streaming connectors</li>
-            <li>Custom error taxonomies mapped to carrier responses</li>
-          </ul>
+        <div className="report-table" key={filter}>
+          {rows.map(([time, channel, title, status, copy]) => (
+            <details key={time}>
+              <summary>
+                <time>{time}</time>
+                <Brand name={channel} />
+                <strong>{title}</strong>
+                <span data-state={status}>{status}</span>
+              </summary>
+              <p>{copy}</p>
+            </details>
+          ))}
         </div>
-      </section>
-
-      <section className="observability-streams">
-        {observabilityStreams.map((stream) => (
-          <div key={stream.name} className="stream-card">
-            <h4>{stream.name}</h4>
-            <p>{stream.detail}</p>
-          </div>
-        ))}
-      </section>
-
-      <section className="observability-stats">
-        {observabilityStats.map((stat) => (
-          <div key={stat.label} className="metric-card">
-            <strong>{stat.value}</strong>
-            <span>{stat.label}</span>
-          </div>
-        ))}
-      </section>
+        <div className="suite-tail">
+          <p>Delivery confirms a network event. It doesn’t confirm that a person read the message.</p>
+          <Link to="/automation">
+            Plan a follow-up <ArrowRight />
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }
-
-export default ObservabilityPage;

@@ -1,0 +1,99 @@
+.sms-business .reach-split { padding-bottom:56px; }
+.sms-business .reach-stage { scroll-margin-top:76px; }
+.sms-business .reach-phone { min-height:405px; background:#f8fbff; }
+.sms-screen { padding:24px 16px; text-align:center; }
+.sms-screen small { color:#60728a; font-size:12px; }
+.sms-bubble { margin:14px 0 22px; padding:16px; border-radius:18px 18px 18px 3px; background:#e3edfb; text-align:left; font-size:15px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
+.sms-digits,.sms-sent,.sms-types,.sms-types button,.sms-reset,.sms-results h3,.sms-reports a { display:flex; align-items:center; gap:8px; }
+.sms-digits,.sms-sent { justify-content:center; }
+.sms-digits b { background:white; border:1px solid #cddffb; border-radius:8px; padding:8px 0; flex:1; font-size:21px; color:#164fbf; }
+.sms-sent { color:#087854; margin:22px 0 0; font-weight:600; font-size:13px; }
+.sms-studio { border-top:1px solid #dbe5f3; padding:50px 0 70px; scroll-margin-top:72px; }
+.sms-types { flex-wrap:wrap; margin-bottom:22px; }
+.sms-types button { flex:1 0 auto; padding:16px; border-radius:12px; background:#f1f5fb; color:#314866; font-size:16px; font-weight:600; }
+.sms-types button:hover { background:#e3edff; }
+.sms-types button[aria-pressed=true] { background:#2059d7; color:white; }
+.sms-editor { display:grid; grid-template-columns: .85fr 1.15fr; align-items:center; gap:6%; padding:36px 4%; border:1px solid #d7e3f4; border-radius:20px; }
+.sms-editor h3 { font-size:26px; margin:0 0 10px; }
+.sms-editor small { display:block; font-size:13px; color:#506581; }
+.sms-editor p + small { margin-top:18px; max-width:400px; }
+.sms-editor label { display:flex; justify-content:space-between; font-weight:700; flex-wrap:wrap; }
+.sms-editor textarea { display:block; margin-top:10px; width:100%; border-radius:12px; border:1px solid #bfcee4; background:#f8fbff; color:#1b3454; padding:14px; font:15px/1.6 var(--font-body); resize:vertical; }
+.sms-editor .reach-actions { margin-top:16px; }
+.sms-reset { font-weight:600; color:#2456ab; background:none; }
+.sms-editor button:disabled { opacity:.55; cursor:default; }
+.sms-reports { background:#10234a; padding:64px 0; color:white; }
+.sms-reports .reach-label,.sms-reports a { color:#b2d1ff; }
+.sms-results { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4%; }
+.sms-results article { display:flex; flex-direction:column; border-top:1px solid #405379; padding-top:24px; }
+.sms-results h3 { font-size:21px; margin:0 0 12px; color:#89eace; }
+.sms-results article:nth-child(2) h3 { color:#ffe0a1; }
+.sms-results article:last-child h3 { color:#ffb5af; }
+.sms-results p { color:#cad7eb; font-size:16px; margin-bottom:14px; }
+.sms-results strong { margin-top:auto; font-size:15px; }
+.sms-reports a { margin-top:34px; font-weight:700; width:fit-content; }
+.sms-reports a:hover { text-decoration:underline; }
+.sms-business .guide-faq details a { margin-bottom:20px; }
+@media(prefers-reduced-motion:no-preference) {
+  .sms-bubble { animation:reach-arrive .36s backwards; }
+  .sms-digits b { animation:reach-pop .32s backwards; }
+  .sms-sent { animation:reach-arrive .32s .9s backwards; }
+}
+@media(max-width:840px) {
+  .sms-editor,.sms-results { grid-template-columns:1fr; gap:22px; }
+  .sms-editor { padding:24px 16px; }
+  .sms-types button { font-size:14px; padding:12px; }
+  .sms-studio,.sms-reports { padding:42px 0; }
+  .sms-business .reach-split { padding-bottom:30px; }
+}
+
+.sms-config-link { display:inline-flex; align-items:center; gap:8px; margin-top:22px; color:#2054bf; font-size:14px; font-weight:700; }
+.sms-config-link:hover { text-decoration:underline; }
+.sms-campaigns,.sms-setup { padding:56px 0 68px; border-top:1px solid #dae4f5; scroll-margin-top:72px; }
+.campaign-panel,.sms-setup-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6%; align-items:center; }
+.campaign-panel { --panel:#ecf3ff; --ink:#1748b3; background:var(--panel); padding:32px 4%; border-radius:22px; transition:background .3s; }
+.campaign-panel[data-mode="promo"] { --panel:#f3ebff; --ink:#6831b4; }
+.campaign-panel[data-mode="transaction"] { --panel:#e3f7ef; --ink:#08735b; }
+.campaign-panel h3 { margin:0 0 14px; font-size:28px; letter-spacing:-.035em; }
+.campaign-panel .vr-btn-primary { margin-top:24px; background:var(--ink); box-shadow:none; }
+.campaign-demo { border-radius:18px; padding:24px; background:white; box-shadow:0 10px 28px #162e5510; min-height:315px; }
+.campaign-demo > strong,.campaign-list div,.campaign-events span,.sms-simulation span,.sms-request button { display:flex; align-items:center; gap:9px; }
+.campaign-demo > strong { font-size:14px; color:var(--ink); }
+.campaign-demo p { margin:14px 0; line-height:1.55; font-size:15px; max-width:none; }
+.campaign-list div,.campaign-events span { padding:7px 0; font-size:14px; color:var(--ink); font-weight:600; }
+.campaign-list b { display:grid; place-items:center; border-radius:50%; background:var(--panel); width:28px; height:28px; }
+.campaign-list svg { margin-left:auto; color:#08735b; }
+.campaign-ticket { margin-top:25px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center; border:2px dashed #b194e6; background:var(--panel); color:var(--ink); padding:18px; border-radius:12px; }
+.campaign-ticket strong { font-size:26px; }
+.campaign-ticket span { font:700 15px var(--font-mono); }
+.sms-setup ol { padding-left:22px; margin:0; }
+.sms-setup li { padding-left:6px; margin-bottom:20px; }
+.sms-setup li::marker { color:#235cdb; font-weight:bold; }
+.sms-setup p { margin-top:5px; max-width:none; font-size:16px; }
+.sms-fields { display:grid; grid-template-columns:1.4fr 1fr; gap:14px; }
+.sms-fields label { min-width:0; font-weight:600; font-size:14px; }
+.sms-fields input { width:100%; margin-top:8px; padding:12px; border-radius:9px; border:1px solid #becde4; color:#122342; font-size:15px; }
+.sms-setup small { display:block; margin-top:15px; color:#52617b; }
+.sms-setup button:disabled { opacity:.55; cursor:default; }
+.sms-request { background:#0b1b38; color:#deebff; border-radius:18px; padding:24px; }
+.sms-request > div:first-child { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.sms-request strong { font-size:14px; color:#8aebc4; }
+.sms-request button { padding:9px 12px; border-radius:9px; background:#203962; color:white; }
+.sms-request pre { font:14px/1.65 var(--font-mono); white-space:pre-wrap; overflow-wrap:anywhere; }
+.sms-request [role=status] { border-top:1px solid #38517b; padding-top:16px; font-size:13px; color:#c3d6fa; }
+.sms-simulation { display:flex; gap:12px; flex-wrap:wrap; color:#89ebc6; }
+@keyframes sms-ticket-open { from { opacity:0; transform:perspective(400px) rotateX(65deg); } }
+@media(prefers-reduced-motion:no-preference) {
+  .campaign-demo p,.campaign-list div,.campaign-events span,.sms-simulation span { animation:reach-arrive .38s backwards; }
+  .campaign-ticket { animation:sms-ticket-open .6s .35s backwards; }
+  .campaign-ticket span { animation:reach-pop .4s .9s backwards; }
+}
+@media(max-width:840px) {
+  .sms-campaigns,.sms-setup { padding:40px 0; }
+  .campaign-panel,.sms-setup-grid { grid-template-columns:minmax(0,1fr); gap:24px; }
+  .campaign-panel,.sms-request,.campaign-demo { padding:18px; }
+  .campaign-panel h3 { font-size:23px; }
+  .campaign-demo { min-height:0; }
+  .sms-fields { grid-template-columns:1fr; }
+  .sms-setup .reach-actions button { padding:12px; font-size:13px; }
+}

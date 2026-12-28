@@ -1,0 +1,41 @@
+/* overflow-x:hidden on .page makes it a scroll container, which stops position:sticky.
+   clip hides the same overflow without that side effect. */
+.page:has(.wa-story) { overflow-x:clip; }
+.wa-story { position:relative; height:500vh; background:#0b0f0e; color:white; }
+.wa-story-stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; }
+.wa-story-media { position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; }
+.wa-story-stage::after { content:''; position:absolute; inset:auto 0 0; height:62%; background:linear-gradient(transparent,#050908e6); pointer-events:none; }
+.wa-story-copy { position:absolute; z-index:1; left:5%; bottom:9%; width:min(90%,620px); display:grid; align-items:end; }
+.wa-story-copy > div { grid-area:1/1; opacity:0; transform:translateY(22px); transition:opacity .4s ease,transform .5s ease; }
+.wa-story-copy > .is-active { opacity:1; transform:none; }
+.cx .wa-story-copy h2 { font-size:64px; color:white; }
+.cx .wa-story-copy p { font-size:19px; color:#d3e5de; max-width:44ch; }
+.cx .wa-story-cta { display:inline-flex; align-items:center; gap:10px; margin-top:10px; padding:14px 21px; border-radius:11px; background:#3ddc84; color:#052e22; font-size:15px; }
+.wa-story-copy > :not(.is-active) .wa-story-cta { visibility:hidden; }
+.wa-story-still .wa-story-copy .wa-story-cta { visibility:visible; }
+.wa-story + .wa-teams { position:relative; padding-top:190px; }
+.wa-story + .wa-teams::before { content:''; position:absolute; z-index:0; top:0; left:50%; width:100vw; height:130px; transform:translateX(-50%); background:linear-gradient(#0b0f0e,#0c4a3b 38%,#a5dcc8 76%,white); }
+.wa-story-progress { position:absolute; z-index:1; left:5%; bottom:5%; width:160px; height:3px; border-radius:3px; background:#ffffff33; overflow:hidden; }
+.wa-story-progress i { display:block; height:100%; background:#3ddc84; transform:scaleX(0); transform-origin:left; }
+
+.wa-story-still { height:auto; }
+.wa-story-still .wa-story-stage { position:static; height:auto; padding-bottom:42px; }
+.wa-story-still .wa-story-stage::after { display:none; }
+.wa-story-still .wa-story-media { position:static; height:auto; max-height:80vh; }
+.wa-story-still .wa-story-copy { position:static; width:90%; margin:36px auto 0; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:28px; align-items:start; }
+.wa-story-still .wa-story-copy > div { grid-area:auto; opacity:1; transform:none; transition:none; }
+.cx .wa-story-still .wa-story-copy h2 { font-size:28px; }
+
+@media(max-width:1100px) { .cx .wa-story-copy h2 { font-size:50px; } }
+/* Upright screens: show the full width of the scene instead of cropping both people out. */
+/* Upright screens: a large square scene with the caption directly below it. */
+@media(max-width:840px) and (orientation:portrait) {
+ .wa-story { height:420vh; }
+ .wa-story:not(.wa-story-still) .wa-story-media { inset:72px 0 auto; height:min(100vw,56svh); mask-image:linear-gradient(black 82%,transparent); }
+ .wa-story-stage::after { display:none; }
+ .wa-story:not(.wa-story-still) .wa-story-copy { top:calc(72px + min(100vw,56svh) + 14px); bottom:auto; align-items:start; }
+ .cx .wa-story-copy h2 { font-size:38px; }
+ .cx .wa-story-copy p { font-size:16px; }
+ .wa-story + .wa-teams { padding-top:130px; }
+ .wa-story + .wa-teams::before { height:90px; }
+}

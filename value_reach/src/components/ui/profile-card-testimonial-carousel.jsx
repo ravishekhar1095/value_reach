@@ -15,8 +15,7 @@ const testimonials = [
     title: 'Head of Engineering, Bengaluru',
     description:
       'The platform helped our team ship dependable omnichannel journeys without losing speed. Delivery visibility and routing controls are now part of our daily workflow.',
-    imageUrl:
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80',
+    imageUrl: '/assets/indian-aarav.jpg',
     githubUrl: 'https://github.com/',
     twitterUrl: 'https://x.com/',
     youtubeUrl: 'https://youtube.com/',
@@ -27,8 +26,7 @@ const testimonials = [
     title: 'Director of Product, Mumbai',
     description:
       'We went from scattered messaging tools to one clean operating layer. The team response was sharp, practical, and perfectly tuned for our launch cadence.',
-    imageUrl:
-      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80',
+    imageUrl: '/assets/indian-priya.jpg',
     githubUrl: 'https://github.com/',
     twitterUrl: 'https://x.com/',
     youtubeUrl: 'https://youtube.com/',
@@ -39,8 +37,7 @@ const testimonials = [
     title: 'VP Data & Analytics, Hyderabad',
     description:
       'Their reliability and observability story is strong. Our dashboards got clearer, handoffs got easier, and the whole team gained confidence in the system.',
-    imageUrl:
-      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80',
+    imageUrl: '/assets/indian-kabir.jpg',
     githubUrl: 'https://github.com/',
     twitterUrl: 'https://x.com/',
     youtubeUrl: 'https://youtube.com/',

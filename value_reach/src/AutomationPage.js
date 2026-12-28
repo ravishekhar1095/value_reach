@@ -1,139 +1,110 @@
-import React from 'react';
-import PageHeroVisual from './PageHeroVisual';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Workflow, ArrowRight } from 'lucide-react';
+import { Brand, Actions } from './ChannelExperiences';
 
-const automationLayers = [
-  {
-    title: 'Journey Canvas',
-    description: 'Drag, branch, and simulate flows with reusable modules, localization kits, and approval checkpoints.',
-    tag: 'Visual builder',
-  },
-  {
-    title: 'Decision Engine',
-    description: 'Event-driven rules listen to signals, score audiences, and select the next-best channel automatically.',
-    tag: 'Intelligence',
-  },
-  {
-    title: 'Governance Mesh',
-    description: 'Maker-checker workflows, quiet hours, and consent enforcement travel with every journey.',
-    tag: 'Compliance',
-  },
+const flows = [
+  ['Order update', 'Order dispatched', 'whatsapp', 'Send a tracking link', 'sms', 'Text the delivery window'],
+  [
+    'Login code',
+    'Customer requests a code',
+    'sms',
+    'Send a one-time code',
+    'voice',
+    'Offer a call to read the code',
+  ],
+  [
+    'Site visit',
+    'Buyer books a visit',
+    'rcs',
+    'Share a map and visit details',
+    'whatsapp',
+    'Share the meeting point in chat',
+  ],
 ];
 
-const automationTimeline = [
-  { label: 'Listen', detail: 'Ingest webhooks, CRM events, and data warehouse syncs.' },
-  { label: 'Decide', detail: 'Run experiments, AI copy tests, and channel scoring.' },
-  { label: 'Deliver', detail: 'Trigger SMS, WhatsApp, Voice, Email, or Push with smart retries.' },
-  { label: 'Observe', detail: 'Stream delivery, latency, and spend into dashboards or Snowflake.' },
-];
-
-const automationMetrics = [
-  { value: '480', label: 'templates approved / week' },
-  { value: '14d', label: 'average migration time' },
-  { value: '35%', label: 'conversion lift with AI copy' },
-];
-
-const automationPlaybooks = [
-  {
-    title: 'Product & Growth',
-    bullets: ['Launch onboarding journeys in under a week', 'Trigger experiments from feature flags', 'Score audiences by cohort health'],
-  },
-  {
-    title: 'Ops & Support',
-    bullets: ['Automate escalations across WhatsApp + Voice', 'Attach audit-ready logs to every change', 'Mirror incident runbooks with alerts'],
-  },
-  {
-    title: 'Regulated Industries',
-    bullets: ['Multi-level approvals with maker-checker', 'Regional consent + quiet hour enforcement', 'Full traceability for every rendition'],
-  },
-];
-
-function AutomationPage() {
+export default function AutomationPage() {
+  const [flow, setFlow] = useState(flows[0]);
+  const [outcome, setOutcome] = useState('Failed');
   return (
-    <div className="page-content automation-page">
-      <section className="page-hero page-hero-split">
-        <div className="page-hero-copy">
-          <p className="eyebrow">Automation</p>
-          <h1>Blueprint journeys, enforce guardrails, and launch faster.</h1>
-          <p>Enable marketing, product, and ops to collaborate in one canvas with approvals, testing, and governance built in.</p>
-          <div className="page-hero-actions">
-            <button className="btn-primary">Book a canvas demo</button>
-            <button className="btn-secondary">Download playbooks</button>
-          </div>
+    <div className="suite auto">
+      <div className="suite-wrap suite-section">
+        <div className="suite-label">
+          <Workflow /> Follow-up automation
         </div>
-        <PageHeroVisual
-          image="/assets/features.png"
-          alt="Automation canvas illustration"
-          badge="Journey canvas"
-          statA={{ value: '480', label: 'templates / week' }}
-          statB={{ value: '14d', label: 'migration time' }}
-        />
-      </section>
-
-      <section className="automation-layers">
-        {automationLayers.map((layer) => (
-          <article key={layer.title} className="automation-card">
-            <span className="pill">{layer.tag}</span>
-            <h3>{layer.title}</h3>
-            <p>{layer.description}</p>
+        <h1>
+          When should you <em>follow up?</em>
+        </h1>
+        <p>
+          Choose an example and change the delivery result to see how the next action changes. No messages are
+          sent.
+        </p>
+        <div className="suite-tabs">
+          {flows.map((item) => (
+            <button key={item[0]} aria-pressed={item === flow} onClick={() => setFlow(item)}>
+              {item[0]}
+            </button>
+          ))}
+        </div>
+        <div className="auto-flow">
+          <article>
+            <small>01 · Trigger</small>
+            <h3>{flow[1]}</h3>
+            <Brand name={flow[2]} />
+            <p>{flow[3]}</p>
           </article>
-        ))}
-      </section>
-
-      <section className="automation-canvas">
-        <div className="automation-canvas-info">
-          <h2>Command center for every campaign</h2>
-          <p>Simulate flows before launch, run team approvals, and connect data sources without leaving the canvas.</p>
-          <ul className="list">
-            <li>Reusable modules for OTP, lifecycle nudges, and customer care</li>
-            <li>Pre-flight DLT and template validation with auto submissions</li>
-            <li>Version history with instant rollback and diffing</li>
-          </ul>
-        </div>
-        <div className="automation-canvas-board">
-          <div className="canvas-node success">OTP Approved</div>
-          <div className="canvas-node warning">Quiet Hours Flagged</div>
-          <div className="canvas-node info">WhatsApp Promo Ready</div>
-          <div className="canvas-connector" />
-          <div className="canvas-status">
-            <strong>Live runs</strong>
-            <span>127 journeys · 3 regions</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="automation-flow">
-        {automationTimeline.map((step, index) => (
-          <div key={step.label} className="flow-step-card">
-            <span className="pill">{String(index + 1).padStart(2, '0')}</span>
-            <h4>{step.label}</h4>
-            <p>{step.detail}</p>
-          </div>
-        ))}
-      </section>
-
-      <section className="automation-metrics">
-        {automationMetrics.map((metric) => (
-          <div key={metric.label} className="metric-card">
-            <strong>{metric.value}</strong>
-            <span>{metric.label}</span>
-          </div>
-        ))}
-      </section>
-
-      <section className="automation-playbooks">
-        {automationPlaybooks.map((playbook) => (
-          <article key={playbook.title} className="playbook-card">
-            <h3>{playbook.title}</h3>
-            <ul>
-              {playbook.bullets.map((bullet) => (
-                <li key={bullet}>{bullet}</li>
+          <article>
+            <small>02 · Try a result</small>
+            <h3>Delivery status</h3>
+            <div className="suite-tabs">
+              {['Delivered', 'Pending', 'Failed'].map((s) => (
+                <button key={s} aria-pressed={s === outcome} onClick={() => setOutcome(s)}>
+                  {s}
+                </button>
               ))}
-            </ul>
+            </div>
           </article>
-        ))}
+          <article key={flow[0] + outcome} aria-live="polite">
+            <small>03 · Next action</small>
+            {outcome === 'Failed' ? (
+              <>
+                <h3>{flow[5]}</h3>
+                <Brand name={flow[4]} />
+                <p>Use the backup only if the customer agreed to this channel.</p>
+              </>
+            ) : outcome === 'Pending' ? (
+              <>
+                <h3>Wait for an update</h3>
+                <p>Check the report again before trying another channel.</p>
+              </>
+            ) : (
+              <>
+                <h3>Stop the backup</h3>
+                <p>The network confirmed delivery. Avoid a duplicate message.</p>
+              </>
+            )}
+          </article>
+        </div>
+        <Link to="/observability">
+          Inspect sample reports <ArrowRight />
+        </Link>
+      </div>
+      <section className="suite-tint">
+        <div className="suite-wrap suite-section suite-split">
+          <div>
+            <h2>Set limits before sending</h2>
+            <Actions />
+          </div>
+          <div>
+            <h3>Respect quiet hours</h3>
+            <p>Choose when non-urgent updates can go out and limit repeat reminders.</p>
+            <h3>Hand off to a person</h3>
+            <p>
+              When a customer disputes a payment, pause automated follow-ups and let accounts investigate.
+            </p>
+          </div>
+        </div>
       </section>
     </div>
   );
 }
-
-export default AutomationPage;

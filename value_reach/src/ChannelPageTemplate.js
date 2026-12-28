@@ -1,164 +1,200 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, Check, CheckCircle2, Copy, Terminal } from 'lucide-react';
 import ContactModal from './ContactModal';
-import './ChannelPages.css';
 
-function ChannelPageTemplate({ 
-  theme = 'theme-blue', 
-  badge, 
-  title, 
-  subtitle, 
-  heroImage, 
+function ChannelPageTemplate({
+  badge,
+  title,
+  subtitle,
+  heroImage = '/assets/indian-founder.jpg',
   overview,
-  stats = [], 
-  features = [], 
+  stats = [],
+  features = [],
   useCases = [],
   coverage = [],
-  code, 
+  code,
   codeFilename,
-  regionStats = []
 }) {
   const [showContact, setShowContact] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    if (code && navigator.clipboard) {
+      navigator.clipboard.writeText(code);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
 
   return (
-    <div className={`channel-page ${theme}`}>
-      {/* Hero Section */}
-      <section className="channel-hero">
-        <div className="channel-hero-content">
-          <div className="hero-text">
-            <span className="badge-pill">{badge}</span>
-            <h1>{title}</h1>
-            <p>{subtitle}</p>
-            <div className="hero-actions">
-              <button className="btn-primary" onClick={() => setShowContact(true)}>Get Started</button>
-              <button className="btn-secondary">API Docs</button>
+    <div className="vr-subpage">
+      {/* Hero */}
+      <section className="vr-subhero">
+        <div className="vr-container vr-subhero-grid">
+          <div>
+            <span className="vr-badge">{badge}</span>
+            <h1 style={{ marginTop: 14 }}>{title}</h1>
+            <p className="vr-lead">{subtitle}</p>
+            <div className="vr-subhero-actions">
+              <button className="vr-btn-primary" onClick={() => setShowContact(true)}>
+                <span>Get Started</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </button>
+              <Link to="/developers" className="vr-btn-secondary">
+                <Terminal size={16} aria-hidden="true" />
+                <span>API Docs</span>
+              </Link>
             </div>
           </div>
-          <div className="hero-visual">
-            <div className="visual-wrapper">
-              <img src={heroImage} alt={title} className="hero-main-img" />
-              <div className="floating-badge top">
-                <span className="status-dot success"></span>
-                <span>Active Routing</span>
-              </div>
-              <div className="floating-badge bottom">
-                <span>99.99% Guaranteed</span>
-              </div>
+
+          <div className="vr-subhero-panel">
+            <div className="vr-subhero-panel-top">
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                <span className="vr-pulse" aria-hidden="true" />
+                LIVE CARRIER TELEMETRY
+              </span>
+              <span>99.99% SLA</span>
+            </div>
+            <div className="vr-subhero-photo-wrap">
+              <img src={heroImage} alt={title} className="vr-subhero-photo" />
+            </div>
+            {overview && (
+              <p style={{ color: '#cbd5e1', fontSize: 14.5, lineHeight: 1.6, margin: 0 }}>
+                {overview}
+              </p>
+            )}
+            <div className="vr-subhero-metrics">
+              {stats.slice(0, 4).map((stat) => (
+                <div className="vr-subhero-metric" key={stat.label}>
+                  <strong>{stat.value}</strong>
+                  <span>{stat.label}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Stats Grid */}
-      <section className="channel-stats-grid">
-        {stats.map((stat, i) => (
-          <div className="stat-card" key={i}>
-            <div className="stat-icon">{stat.icon}</div>
-            <div className="stat-info">
-              <span className="stat-value">{stat.value}</span>
-              <span className="stat-label">{stat.label}</span>
+      {/* Key Capabilities & Use Cases */}
+      <section className="vr-section">
+        <div className="vr-container">
+          {features.length > 0 && (
+            <div style={{ marginBottom: 48 }}>
+              <p className="vr-eyebrow">Architecture</p>
+              <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)', margin: '0 0 24px' }}>
+                Engineered for mission-critical delivery
+              </h2>
+              <div className="vr-grid-2">
+                {features.map((f) => (
+                  <div className="vr-card" key={f.title}>
+                    <h3>{f.title}</h3>
+                    <p>{f.description}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
-      </section>
+          )}
 
-      {/* Feature Grid */}
-      <section className="channel-features">
-        <div className="features-grid">
-          {features.map((feature, i) => (
-            <div className="feature-card" key={i}>
-              <div className="feature-icon">{feature.icon}</div>
-              <h3>{feature.title}</h3>
-              <p>{feature.description}</p>
+          {useCases.length > 0 && (
+            <div>
+              <p className="vr-eyebrow">Use Cases</p>
+              <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)', margin: '0 0 24px' }}>
+                Where teams deploy this channel
+              </h2>
+              <div className="vr-grid-3">
+                {useCases.map((u) => (
+                  <div className="vr-card" key={u.title}>
+                    <h3>{u.title}</h3>
+                    <p>{u.description}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-          ))}
+          )}
         </div>
       </section>
 
-      {overview && (
-        <section className="channel-overview">
-          <div className="overview-card">
-            <p className="eyebrow">Overview</p>
-            <h2>What this channel is best at</h2>
-            <p>{overview}</p>
-          </div>
-        </section>
-      )}
-
-      {useCases.length > 0 && (
-        <section className="channel-use-cases">
-          <div className="section-heading">
-            <p className="eyebrow">Use cases</p>
-            <h2>Where teams use it</h2>
-          </div>
-          <div className="use-case-grid">
-            {useCases.map((item, i) => (
-              <article className="use-case-card" key={i}>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
+      {/* Coverage Snapshot */}
       {coverage.length > 0 && (
-        <section className="channel-coverage">
-          <div className="section-heading">
-            <p className="eyebrow">Coverage</p>
-            <h2>Operational snapshot</h2>
-          </div>
-          <div className="coverage-grid">
-            {coverage.map((item, i) => (
-              <div className="coverage-card" key={i}>
-                <strong>{item.value}</strong>
-                <span>{item.label}</span>
-              </div>
-            ))}
+        <section className="vr-section vr-section-white">
+          <div className="vr-container">
+            <p className="vr-eyebrow">Operational Snapshot</p>
+            <h2 style={{ fontSize: 'clamp(24px, 3vw, 34px)', margin: '0 0 24px' }}>
+              Network &amp; throughput benchmarks
+            </h2>
+            <div className="vr-grid-3">
+              {coverage.map((c) => (
+                <div className="vr-stat-box" key={c.label}>
+                  <strong>{c.value}</strong>
+                  <span>{c.label}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       )}
 
-      {/* Integration */}
-      <section className="integration-section">
-        <div className="integration-content">
-          <div className="integration-text">
-            <h2>Built for Developers</h2>
-            <p>Direct Tier-1 connectivity through a clean, unified API. Scale your volume without increasing complexity.</p>
-            <ul className="integration-list">
-              <li>Low Latency Endpoints</li>
-              <li>Global Webhooks</li>
-              <li>Native SDKs</li>
-              <li>Sandbox included</li>
-            </ul>
-            <Link to="/developers" className="btn-secondary small">Explore Docs →</Link>
-          </div>
-          <div className="code-window">
-            <div className="code-header">
-              <div className="code-dots"><span></span><span></span><span></span></div>
-              <span className="code-filename">{codeFilename}</span>
+      {/* Developer Code Preview */}
+      {code && (
+        <section className="vr-section">
+          <div className="vr-container vr-subhero-grid">
+            <div>
+              <p className="vr-eyebrow">Developer First</p>
+              <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)', margin: '0 0 14px' }}>
+                Ship in minutes with one clean API
+              </h2>
+              <p style={{ color: 'var(--text-secondary)', fontSize: 16, lineHeight: 1.65 }}>
+                Direct Tier-1 connectivity with idempotency keys, real-time DLR webhooks, and native SDKs.
+              </p>
+              <ul className="vr-list-clean">
+                {['Sub-50ms edge ingestion', 'Real-time signed webhooks', 'Automatic DLT & A2P compliance', 'Sandbox testing included'].map((item) => (
+                  <li key={item}>
+                    <CheckCircle2 size={16} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div style={{ marginTop: 24 }}>
+                <Link to="/developers" className="vr-btn-secondary">
+                  <span>Explore Full Docs</span>
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
             </div>
-            <pre><code>{code}</code></pre>
-          </div>
-        </div>
-      </section>
 
-      {/* CTA */}
-      <section className="sms-cta">
-        <div className="cta-box">
-          <div className="cta-copy">
-            <p className="eyebrow">Ready when you are</p>
+            <div className="vr-code-box">
+              <div className="vr-code-box-head">
+                <span>{codeFilename || 'example.js'}</span>
+                <button type="button" className="vr-copy-btn" onClick={handleCopy}>
+                  {copied ? <Check size={12} /> : <Copy size={12} />}
+                  <span>{copied ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
+              <pre>
+                <code>{code}</code>
+              </pre>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Final CTA */}
+      <section className="vr-cta-section">
+        <div className="vr-container">
+          <div className="vr-cta-box">
+            <p className="vr-eyebrow">Ready to Launch</p>
             <h2>Move to production faster.</h2>
-            <p>We’ll help your team launch with stable routing, simple pricing, and support that stays close after kickoff.</p>
-          </div>
-          <div className="cta-points">
-            <span>Fast setup</span>
-            <span>Flexible pricing</span>
-            <span>Hands-on support</span>
-          </div>
-          <div className="cta-actions" style={{ display: 'flex', justifyContent: 'center', gap: '20px' }}>
-            <button className="btn-primary" onClick={() => setShowContact(true)}>Talk to sales</button>
-            <button className="btn-secondary">View pricing</button>
+            <p>Launch with direct carrier routing, transparent volume pricing, and 24/7 engineering support.</p>
+            <div className="vr-cta-actions">
+              <button className="vr-btn-primary lg" onClick={() => setShowContact(true)}>
+                <span>Talk to Sales</span>
+                <ArrowRight size={17} />
+              </button>
+              <Link to="/pricing" className="vr-btn-dark-ghost">
+                View Pricing
+              </Link>
+            </div>
           </div>
         </div>
       </section>
