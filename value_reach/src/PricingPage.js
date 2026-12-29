@@ -25,7 +25,7 @@ const rates = [
     listed: { INR: 0.12, USD: 0.0018 },
   },
   { key: 'whatsapp', name: 'WhatsApp', use: 'Utility & authentication', INR: 0.35, USD: 0.0055 },
-  { key: 'whatsapp', name: 'WhatsApp', use: 'Marketing campaigns', INR: 0.82, USD: 0.0115 },
+  { key: 'whatsapp', name: 'WhatsApp', use: 'Marketing campaigns', INR: 0.99, USD: 0.0115 },
   {
     key: 'rcs',
     name: 'RCS',
@@ -34,7 +34,7 @@ const rates = [
     USD: 0.0045,
     listed: { INR: 0.25, USD: 0.0038 },
   },
-  { key: 'email', name: 'Email', use: 'Transactional email', INR: 0.04, USD: 0.0006 },
+  { key: 'email', name: 'Email', use: 'Transactional email', INR: 0.1, USD: 0.0006 },
   { key: 'voice', name: 'Voice', use: 'Automated calls', INR: 0.45, USD: 0.008 },
 ];
 
@@ -97,7 +97,8 @@ export default function PricingPage() {
     value.toLocaleString(locale, {
       style: 'currency',
       currency,
-      minimumFractionDigits: 0,
+      // Show per-message rates as ₹0.10, not ₹0.1.
+      minimumFractionDigits: digits ? 2 : 0,
       maximumFractionDigits: digits,
     });
   const quantity = volume.count.toLocaleString(locale);
